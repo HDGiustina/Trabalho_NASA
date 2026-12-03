@@ -1,36 +1,18 @@
+# Nasa dos Pampas — Trabalho NASA
 
-drop database bancoTrabalhoPa; 
-create database bancoTrabalhoPa; 
-use bancoTrabalhoPa;
+Aplicação desktop em Java Swing, feita em grupo para a faculdade, para consultar dados de aproximação de asteroides da API NeoWs da NASA. A interface permite atualizar dados, filtrar e ordenar resultados e visualizar gráficos; o projeto também apresenta uma classificação própria de ameaça baseada em diâmetro, velocidade e distância da Terra. A disciplina específica não está documentada no repositório.
 
-CREATE TABLE IF NOT EXISTS Asteroides ( date DATE, id VARCHAR(255), id_neo_referencia VARCHAR(255), nome VARCHAR(255), data_aproximacao_maxima DATE, velocidade_relativa_em_kms DOUBLE, distancia_min_da_terra_em_km DOUBLE, diametro_estimado_em_km DOUBLE, corpo_orbitante VARCHAR(255), potencialmente_perigoso BOOL, nivel_ameaca VARCHAR(255), PRIMARY KEY (id, date) );
-CREATE TABLE configuracoes ( configuracao VARCHAR(20) NOT NULL, valor VARCHAR(50) NOT NULL);
-INSERT INTO configuracoes (configuracao , valor) VALUES ('periodo_grafico', 'mes');
-INSERT INTO configuracoes (configuracao , valor) VALUES ('api_key', 'c7rNf6fd2psQW282XAHRMjSyhlUZtpkHWbHd5k1K');
+## Tecnologias e estrutura
 
--- ordenacao
-CREATE TABLE opcoesDeOrdenacao ( id INT AUTO_INCREMENT PRIMARY KEY, ordenacao VARCHAR(255) NOT NULL, texto VARCHAR(255) NOT NULL );
-INSERT INTO opcoesDeOrdenacao (ordenacao, texto) VALUES
-    ('diametro_estimado_em_km', 'Diâmetro estimado'),
-    ('distancia_min_da_terra_em_km', 'Distância Mínima'),
-    ('data_aproximacao_maxima', 'Data De Aproximação'),
-    ('nivel_ameaca', 'Nível de Ameaça'),
-    ('nome', 'Nome'),
-    ('potencialmente_perigoso', 'Perigoso'),
-    ('velocidade_relativa_em_kms', 'Velocidade relativa');
-    
--- ordenacao
-CREATE TABLE opcoesDeFitro ( id INT AUTO_INCREMENT PRIMARY KEY, filtro VARCHAR(255) NOT NULL, texto VARCHAR(255) NOT NULL );
-INSERT INTO opcoesDeFitro (filtro, texto) VALUES
-    ('diametro_estimado_em_km', 'Diâmetro estimado'),
-    ('distancia_min_da_terra_em_km', 'Distância Mínima'),
-    ('nivel_ameaca', 'Nível de Ameaça'),
-    ('potencialmente_perigoso', 'Perigoso'),
-    ('velocidade_relativa_em_kms', 'Velocidade relativa');
+Java Swing, MySQL, API REST da NASA, Gson, MySQL Connector/J e JFreeChart. O projeto NetBeans está em `Trabalho_NASA/`; as bibliotecas usadas estão em `bibliotecas/`. A camada `Controller` consulta dados e coordena as telas, `DAL` acessa o banco, `Model` guarda modelos e regras, e `view` contém os formulários Swing.
 
-    SELECT valor FROM configuracoes WHERE configuracao = 'api_key';
-select * from opcoesDeFitro;
-select * from asteroides WHERE `date` = '2024-07-08' ORDER BY `date` ASC; 
-select * from configuracoes;
-SELECT * FROM opcoesDeOrdenacao;
+## Como executar
 
+1. Instale JDK 21, NetBeans e MySQL. O código usa APIs indisponíveis em Java 8, como `java.net.http` e `List.addFirst`.
+2. Crie o banco e as tabelas necessárias a partir de `setup.sql`.
+3. Abra `Trabalho_NASA/` como projeto NetBeans e, se o IDE pedir, associe os três JARs da pasta `bibliotecas/`. O arquivo de propriedades contém caminhos absolutos do computador usado no desenvolvimento e pode exigir esse ajuste local.
+4. Configure a conexão de desenvolvimento em `Trabalho_NASA/src/Bd/BdConexao.java`. O código atual espera MySQL local, usuário `root` e senha vazia; não use esses dados fora de um ambiente isolado de teste.
+5. Configure uma chave pessoal da API NASA na tabela `configuracoes`, em vez de reutilizar uma chave publicada no histórico do projeto.
+6. Execute a classe principal `view.FrmHome` pelo NetBeans.
+
+Este projeto depende de MySQL e da API externa. Compilar a interface não basta para usar a atualização de asteroides; a conexão e a chave precisam funcionar. As telas creditam os integrantes do grupo, e a contribuição individual de cada pessoa não está detalhada no código.
